@@ -7,4 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Task extends Model
 {
     //
+    protected $fillable = ['description', 'status_id', 'user_id'];
+
+    public function status(){
+        return $this->hasOne(Status::class);
+    }
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
+
 }
