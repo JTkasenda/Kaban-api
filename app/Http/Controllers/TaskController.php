@@ -14,7 +14,6 @@ class TaskController extends Controller
     {
         $validator = Validator::make($request->all(), [
             "description" => ["required", "string"],
-            "status_id" => ["required", "exists:statuses,id"],
             "assigned_user_id" => ["required", "exists:users,id"]
         ]);
         if ($validator->fails()) {
@@ -24,7 +23,7 @@ class TaskController extends Controller
         }
         $task = Task::create([
             "description" => $request->description,
-            "status_id" => $request->status,
+            "status_id" => 1,
             "assigned_user_id" => $request->assigned_user_id
         ]);
         return response([

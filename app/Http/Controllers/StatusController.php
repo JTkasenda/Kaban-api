@@ -33,4 +33,14 @@ class StatusController extends Controller
         ], 201);
 
     }
+    public function getStatuses()
+    {
+        $statuses = Status::all();
+        return response()->json([
+            "success" => true,
+            "data" => [
+                "statuses" => $statuses
+            ],
+        ], 200);
+    }
 }

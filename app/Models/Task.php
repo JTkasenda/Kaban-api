@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Observers\TaskModelObserver;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
+#[ObservedBy([TaskModelObserver::class])]
 class Task extends Model
 {
     //
@@ -14,6 +17,9 @@ class Task extends Model
     }
     public function user(){
         return $this->belongsTo(User::class);
+    }
+    public function assignedUser(){
+        return $this->belongsTo(User::class, "assigned_user_id");
     }
 
 }

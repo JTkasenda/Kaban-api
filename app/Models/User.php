@@ -3,15 +3,20 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
+use Laravel\Sanctum\HasApiTokens;
+use App\Observers\UserModelObserver;
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+#[ObservedBy([UserModelObserver::class])]
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens,  HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -51,4 +56,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }    
+    public function assignedTasks()
+    {
+        return $this->hasMany(Task::class, "assigned_user_id");
+    }
 }
