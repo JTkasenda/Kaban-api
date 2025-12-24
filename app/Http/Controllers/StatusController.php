@@ -26,6 +26,7 @@ class StatusController extends Controller
 
         return response()->json([
             "success"=>true,
+            "message"=>"Status created successfully",
             'data' => [
                 "status"=>$status
             ],

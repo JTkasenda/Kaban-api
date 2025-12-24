@@ -14,7 +14,8 @@ class TaskController extends Controller
     {
         $validator = Validator::make($request->all(), [
             "description" => ["required", "string"],
-            "status_id" => ["required", "exists:statuses,id"]
+            "status_id" => ["required", "exists:statuses,id"],
+            "assigned_user_id" => ["required", "exists:users,id"]
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -23,7 +24,8 @@ class TaskController extends Controller
         }
         $task = Task::create([
             "description" => $request->description,
-            "status_id" => $request->status
+            "status_id" => $request->status,
+            "assigned_user_id" => $request->assigned_user_id
         ]);
         return response([
             "success" => true,
@@ -75,28 +77,38 @@ class TaskController extends Controller
         return response([
             "success" => true,
             "message" => "Task deleted successfully"
-        ], 200);
+        ], 204);
     }
     public function findTask(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            "id" => ["sometimes", "exists:tasks,id"],
-            "status" => ["sometimes", "exists:statuses,name"]
-        ]);
-        $tasks = Task::all();
-        if ($request->query("id")) {
-            $tasks = Task::find($request->id);
+        $query = Task::query();
+
+        if ($request->filled('id')) {
+            $query->where('id', $request->id);
         }
-        if ($request->query("status")) {
-            $status = Status::where("name", $request->status)->first();
-            $tasks = Task::with("status")->where("status_id", $status->id)->get();
+
+        if ($request->filled('status')) {
+            $status = Status::where('name', $request->status)->first();
+
+            if ($status) {
+                $query->where('status_id', $status->id);
+            } else {
+                return response([
+                    "success" => false,
+                    "message" => "Status not found",
+                    "data" => []
+                ], 404);
+            }
         }
+
+        $tasks = $query->get();
+
         return response([
             "success" => true,
             "message" => "tasks queried successfully",
             "data" => [
                 "task" => $tasks
             ]
-        ]);
+        ], 200);
     }
 }

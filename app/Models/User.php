@@ -46,6 +46,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    protected $with = ["tasks"];
     public function tasks()
     {
         return $this->hasMany(Task::class);

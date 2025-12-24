@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Task extends Model
 {
     //
-    protected $fillable = ['description', 'status_id', 'user_id'];
-
+    protected $fillable = ['description', 'status_id', 'user_id', 'assigned_user_id'];
+    protected $with =["status", "user"];
     public function status(){
         return $this->hasOne(Status::class);
     }
