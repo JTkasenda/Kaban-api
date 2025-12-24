@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Models\user;
+use App\Models\User;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -11,24 +11,23 @@ class UserModelObserver
     /**
      * Handle the user "created" event.
      */
-    public function created(user $user): void
+    public function created(User $user): void
     {
         //
         if ($user->id === 1) {
-            Role::create(['name' => 'admin']);
-            $user->assignRole('admin');
-            Permission::create(['name' => 'manage_users']);
-            Permission::create(['name' => 'assign_tasks']);
-            $role = Role::findByName('admin');
-            $role->givePermissionTo('manage_users');
-            $role->givePermissionTo('assign_tasks');
+
+            $adminRole = Role::firstOrCreate(['name' => 'admin']);
+            $user->assignRole($adminRole);
+            $manageUsers = Permission::firstOrCreate(['name' => 'manage_users']);
+            $assignTasks = Permission::firstOrCreate(['name' => 'assign_tasks']);
+            $adminRole->givePermissionTo([$manageUsers, $assignTasks]);
         }
     }
 
     /**
      * Handle the user "updated" event.
      */
-    public function updated(user $user): void
+    public function updated(User $user): void
     {
         //
     }
@@ -36,7 +35,7 @@ class UserModelObserver
     /**
      * Handle the user "deleted" event.
      */
-    public function deleted(user $user): void
+    public function deleted(User $user): void
     {
         //
     }
@@ -44,7 +43,7 @@ class UserModelObserver
     /**
      * Handle the user "restored" event.
      */
-    public function restored(user $user): void
+    public function restored(User $user): void
     {
         //
     }
@@ -52,7 +51,7 @@ class UserModelObserver
     /**
      * Handle the user "force deleted" event.
      */
-    public function forceDeleted(user $user): void
+    public function forceDeleted(User $user): void
     {
         //
     }

@@ -15,7 +15,6 @@ class AuthController extends Controller
     {
         $validator = Validator::make($request->all(), [
             "name" => ["required"],
-            "username" => ["required", "string", "min:4", "unique:users"],
             "email" => ["required", "string", "unique:users"],
             "password" => ["required", "string", "min:6", "confirmed"]
         ]);
@@ -28,7 +27,6 @@ class AuthController extends Controller
         }
         $userdata = [
             "name" => $request->name,
-            "username" => $request->username,
             "email" => $request->email,
             "password" => Hash::make($request->password)
         ];
@@ -49,7 +47,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            "username" => ["required", "exists:users,username"],
+            "email" => ["required", "exists:users,email"],
             "password" => ["required"]
         ]);
         if ($validator->fails()) {

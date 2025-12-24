@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Models\task;
+use App\Models\Task;
 use Illuminate\Support\Facades\Notification;
 use App\Notifications\TaskAssignmentNotification;
 use App\Notifications\TaskModifiedNotification;
@@ -11,7 +11,7 @@ class TaskModelObserver
     /**
      * Handle the task "created" event.
      */
-    public function created(task $task): void
+    public function created(Task $task): void
     {
         //
         $user = $task->assignedUser;
@@ -21,7 +21,7 @@ class TaskModelObserver
     /**
      * Handle the task "updated" event.
      */
-    public function updated(task $task): void
+    public function updated(Task $task): void
     {
         if($task->wasChanged('status_id') || $task->wasChanged('description')){
             $user = $task->assignedUser;
@@ -32,7 +32,7 @@ class TaskModelObserver
     /**
      * Handle the task "deleted" event.
      */
-    public function deleted(task $task): void
+    public function deleted(Task $task): void
     {
         //
     }
@@ -40,7 +40,7 @@ class TaskModelObserver
     /**
      * Handle the task "restored" event.
      */
-    public function restored(task $task): void
+    public function restored(Task $task): void
     {
         //
     }
@@ -48,7 +48,7 @@ class TaskModelObserver
     /**
      * Handle the task "force deleted" event.
      */
-    public function forceDeleted(task $task): void
+    public function forceDeleted(Task $task): void
     {
         //
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class RolesController extends Controller
@@ -58,6 +59,7 @@ class RolesController extends Controller
         $roles = Role::all();
         return response()->json([
             "success" => true,
+            "message" => "Roles retrieved successfully",
             "data" => [
                 "roles" => $roles
             ],
