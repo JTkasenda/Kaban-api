@@ -18,12 +18,12 @@ Route::prefix('v1')->group(function () {
     });
     Route::prefix('roles')->group(function () {
         Route::get('/', [RolesController::class, 'getRoles']);
-        Route::post('/', [RolesController::class, 'createRole']);
-        Route::post('/assign-permission', [RolesController::class, 'assignPermissionToRole']);
+        Route::post('/', [RolesController::class, 'createRole'])->middleware(['auth:sanctum', 'role:admin']);
+        Route::post('/assign-permission', [RolesController::class, 'assignPermissionToRole'])->middleware(['auth:sanctum', 'role:admin']);
     });
     Route::prefix('statuses')->group(function () {
         Route::get('/', [StatusController::class, 'getStatuses']);
-        Route::post('/', [StatusController::class, 'createStatus']);
+        Route::post('/', [StatusController::class, 'createStatus'])->middleware(['auth:sanctum', 'role:admin']);
 
     });
     Route::prefix('tasks')->group(function () {
