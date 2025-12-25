@@ -12,6 +12,8 @@ class RolesController extends Controller
     //
     public function createRole(Request $request)
     {
+        $user = Auth::user();
+        // dd($user->can('manage_users'));
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'unique:roles,name'],
         ]);

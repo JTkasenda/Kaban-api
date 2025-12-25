@@ -11,9 +11,9 @@ class Task extends Model
 {
     //
     protected $fillable = ['description', 'status_id', 'user_id', 'assigned_user_id'];
-    protected $with =["status", "user"];
+    // protected $with =["status", "user", "assignedUser"];
     public function status(){
-        return $this->hasOne(Status::class);
+        return $this->belongsTo(Status::class);
     }
     public function user(){
         return $this->belongsTo(User::class);

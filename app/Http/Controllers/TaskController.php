@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use App\Models\Status;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
 {
@@ -24,6 +25,7 @@ class TaskController extends Controller
         $task = Task::create([
             "description" => $request->description,
             "status_id" => 1,
+            "user_id" => Auth::user()->id,
             "assigned_user_id" => $request->assigned_user_id
         ]);
         return response([
@@ -47,6 +49,7 @@ class TaskController extends Controller
             ], 400);
         }
         $task = Task::find($request->task_id);
+        // dd($task);
         if ($request->has("description")) {
             $task->description = $request->description;
         }
@@ -80,7 +83,7 @@ class TaskController extends Controller
     }
     public function findTask(Request $request)
     {
-        $query = Task::query();
+        $query = Task::with(['status', 'user', 'assignedUser']);
 
         if ($request->filled('id')) {
             $query->where('id', $request->id);
@@ -107,6 +110,18 @@ class TaskController extends Controller
             "message" => "tasks queried successfully",
             "data" => [
                 "task" => $tasks
+            ]
+        ], 200);
+    }
+    public function getAllMyTasks(Request $request)
+    {
+        $user = Auth::user();
+        $tasks = Task::where('assigned_user_id', $user->id)->get();
+        return response([
+            "success" => true,
+            "message" => "User's tasks retrieved successfully",
+            "data" => [
+                "tasks" => $tasks
             ]
         ], 200);
     }

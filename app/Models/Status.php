@@ -8,7 +8,7 @@ class Status extends Model
 {
     //
     protected $fillable = ['name'];
-    public function Task(){
-        return $this->belongsTo(Task::class);
+    public function tasks(){
+        return $this->hasMany(Task::class);
     }
 }

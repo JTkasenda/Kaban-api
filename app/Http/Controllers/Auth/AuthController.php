@@ -53,7 +53,7 @@ class AuthController extends Controller
         if ($validator->fails()) {
             return response()->json($validator->errors(), 400);
         }
-        $user = User::whereUsername($request->username)->first();
+        $user = User::whereEmail($request->email)->first();
         // dd($user);
         if (!$user || !Hash::check($request->password, $user->password)) {
             return response([
@@ -70,4 +70,29 @@ class AuthController extends Controller
             ]
         ], 200);
     }
+    public function getUsers(Request $request)
+    {
+        $users = User::all();
+        return response()->json([
+            "success" => true,
+            "message" => "Users retrieved successfully",
+            "data" => $users
+        ], 200);
+    }
+    public function getUserById($id)
+    {
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json([
+                "success" => false,
+                "message" => "User not found"
+            ], 404);
+        }
+        return response()->json([
+            "success" => true,
+            "message" => "User retrieved successfully",
+            "data" => $user
+        ], 200);
+    }
 }
+    

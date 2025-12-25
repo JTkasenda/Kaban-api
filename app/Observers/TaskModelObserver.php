@@ -6,6 +6,7 @@ use App\Models\Task;
 use Illuminate\Support\Facades\Notification;
 use App\Notifications\TaskAssignmentNotification;
 use App\Notifications\TaskModifiedNotification;
+
 class TaskModelObserver
 {
     /**
@@ -23,10 +24,14 @@ class TaskModelObserver
      */
     public function updated(Task $task): void
     {
-        if($task->wasChanged('status_id') || $task->wasChanged('description')){
+        if ($task->wasChanged('status_id') || $task->wasChanged('description')) {
             $user = $task->assignedUser;
             Notification::send($user, new TaskModifiedNotification($task));
         }
+        // if ($task->wasChanged('description') && $task->status_id !== 1 ) {
+        //     $task->status_id = 1;
+        //     $task->save();
+        // }
     }
 
     /**
