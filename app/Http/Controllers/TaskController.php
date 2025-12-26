@@ -116,7 +116,7 @@ class TaskController extends Controller
     public function getAllMyTasks(Request $request)
     {
         $user = Auth::user();
-        $tasks = Task::where('assigned_user_id', $user->id)->get();
+        $tasks = Task::with(["status", "user", "assignedUser"])->where('assigned_user_id', $user->id)->get();
         return response([
             "success" => true,
             "message" => "User's tasks retrieved successfully",
